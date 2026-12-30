@@ -38,8 +38,13 @@ The look comes from a Figma design.
 1. **Give the forms somewhere to go.** There is no server yet, so until this is done the forms ask visitors to call instead. Copy [.env.example](.env.example) to `.env`, put the address of a form service or your own server in `VITE_FORM_ENDPOINT`, and build again. It gets a POST with JSON. On Firebase Hosting, also add that address after `connect-src 'self'` in [firebase.json](firebase.json), or browsers block the request.
 2. **Have the owner and a lawyer check the privacy policy and the terms.** Then put the date in `EFFECTIVE_DATE` in [src/constants/legal.js](src/constants/legal.js). That takes away the draft note and lets search engines list both pages. The policy names what the quote form asks for, but not the optional email field on the services page.
 3. **Confirm with Alexander:** that he owns alexanderroofing.biz, which services he offers (tile work above all), whether estimates are free, and which cities he serves. The description of the home page says "free estimate".
-4. **Publish it.** The site has its own Firebase project, `alexanderroofing`, with the address <https://alexanderroofing.web.app>. Run `npm run build` and then `npx firebase-tools deploy --only hosting`, signed in with the Firebase account that owns the project. Then connect `alexanderroofing.biz` in the Firebase console, under Hosting, and let `www` redirect to it.
-5. **Send `/sitemap.xml` to Google Search Console**, and add the site to the Google Business Profile.
+4. **Let search engines in.** The site is online for a first look at <https://alexanderroofing.web.app>, but the whole site stays out of Google until launch. Take the line with `X-Robots-Tag` out of [firebase.json](firebase.json) and publish again: see [Publishing](#publishing).
+5. **Connect the domain.** In the Firebase console, under Hosting, add `alexanderroofing.biz` and let `www` redirect to it.
+6. **Send `/sitemap.xml` to Google Search Console**, and add the site to the Google Business Profile.
+
+## Publishing
+
+The site is on Firebase Hosting, in the project `alexanderroofing`. To publish a newer version, run `npm run build` and then `npx firebase-tools deploy --only hosting`, signed in with the Firebase account that owns the project. To take the site offline, run `npx firebase-tools hosting:disable`.
 
 ## State
 
