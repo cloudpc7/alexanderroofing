@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+@layer base {
+  html {
+    /* A link to a section, and the keyboard focus, stay clear of the header and the call bar. */
+    scroll-padding-top: --spacing(20);
+    scroll-padding-bottom: --spacing(20);
+  }
+
+  body {
+    @apply bg-page font-body text-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}
+
+/* The content of a band: in the middle of wide windows, with the page's space at both sides. */
+@utility container-page {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* The outline around what the keyboard is on. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}

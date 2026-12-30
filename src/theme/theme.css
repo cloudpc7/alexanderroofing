@@ -1,0 +1,83 @@
+/* Colors, fonts and sizes from the Figma design. Tailwind v4 keeps them here, so there is no tailwind.config.js. */
+
+/* Primitives, matching the Figma "Primitives" collection. Components use the theme tokens below instead. */
+:root {
+  --neutral-black: #000000;
+  --neutral-900: #161616;
+  --neutral-800: #2e2e2e;
+  --neutral-500: #7a7a7a;
+  --neutral-300: #bdbdbd;
+  --neutral-100: #e0e0e0;
+  --white: #ffffff;
+  --yellow-600: #e6ae00;
+  --yellow-500: #ffc400;
+  --yellow-300: #ffd84d;
+  --red-400: #ff6b6b;
+  color-scheme: dark;
+}
+
+/* Theme tokens: each one makes classes, such as bg-page and text-h1. Spacing uses Tailwind's 4px scale (p-4 = 16px). */
+@theme inline {
+  --color-page: var(--neutral-black);
+  --color-surface: var(--neutral-900);
+  --color-inverse: var(--neutral-black);
+  --color-ink: var(--white);
+  --color-muted: var(--neutral-100);
+  --color-on-inverse: var(--white);
+  --color-on-inverse-muted: var(--neutral-100);
+  --color-highlight: var(--yellow-500);
+  --color-line: var(--neutral-800);
+  --color-line-strong: var(--neutral-500);
+  --color-action: var(--yellow-500);
+  --color-action-hover: var(--yellow-300);
+  --color-brand: var(--yellow-500);
+  --color-on-action: var(--neutral-black);
+  --color-danger: var(--red-400);
+
+  --font-heading: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 4rem;
+  --text-display--font-weight: 700;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 3rem;
+  --text-h1--font-weight: 700;
+  --text-h2: 2rem;
+  --text-h2--line-height: 2.5rem;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-h3--font-weight: 500;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 600;
+  --text-button: 1rem;
+  --text-button--line-height: 1.5rem;
+  --text-button--font-weight: 700;
+}
+
+/* The space at both sides of every page: 20px on phones and 120px on desktops, like the design, and in between on tablets. */
+:root {
+  --page-gutter: 1.25rem;
+
+  @variant md {
+    --page-gutter: 2.5rem;
+  }
+  @variant lg {
+    --page-gutter: 4rem;
+  }
+  @variant xl {
+    --page-gutter: 7.5rem;
+  }
+}

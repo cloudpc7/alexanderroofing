@@ -1,0 +1,18 @@
+/* Both fonts are free (SIL Open Font License) and come from the site itself, so visitors don't wait for another one.
+   They have the letters of Western European languages. index.html loads both early. */
+
+/* Headings */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Text */
+@font-face {
+  font-family: 'Manrope Variable';
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+}
