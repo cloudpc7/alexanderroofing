@@ -26,6 +26,7 @@ The website for Alexander Roofing in Hemet, CA. Built with React, Vite, Tailwind
 | Colors, sizes and font names | [src/theme/theme.css](src/theme/theme.css) |
 | Buttons, forms, sections and other shared parts | [src/components](src/components) |
 | How things move | [src/constants/motion.js](src/constants/motion.js) |
+| Hosting settings, for Firebase Hosting | [firebase.json](firebase.json) |
 | What parts of the site share, in Redux | [src/store](src/store) |
 
 While `npm run dev` runs, <http://localhost:5173/components> shows the shared parts in all of their looks. It isn't part of the finished site.
@@ -34,7 +35,7 @@ The look comes from a Figma design.
 
 ## Before the site goes live
 
-1. **Give the forms somewhere to go.** There is no server yet, so until this is done the forms ask visitors to call instead. Copy [.env.example](.env.example) to `.env`, put the address of a form service or your own server in `VITE_FORM_ENDPOINT`, and build again. It gets a POST with JSON.
+1. **Give the forms somewhere to go.** There is no server yet, so until this is done the forms ask visitors to call instead. Copy [.env.example](.env.example) to `.env`, put the address of a form service or your own server in `VITE_FORM_ENDPOINT`, and build again. It gets a POST with JSON. On Firebase Hosting, also add that address after `connect-src 'self'` in [firebase.json](firebase.json), or browsers block the request.
 2. **Have the owner and a lawyer check the privacy policy and the terms.** Then put the date in `EFFECTIVE_DATE` in [src/constants/legal.js](src/constants/legal.js). That takes away the draft note and lets search engines list both pages. The policy names what the quote form asks for, but not the optional email field on the services page.
 3. **Confirm with Alexander:** that he owns alexanderroofing.biz, which services he offers (tile work above all), whether estimates are free, and which cities he serves. The description of the home page says "free estimate".
 4. **Pick a host** that opens `services/index.html` at `/services` and answers with `404.html` when an address has no page. Turn on HTTPS, and send every other version of the address, such as `www`, to `https://alexanderroofing.biz`.

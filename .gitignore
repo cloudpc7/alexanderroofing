@@ -7,6 +7,8 @@ node_modules
 dist
 dist-ssr
 coverage
+.firebase
+firebase-debug.log
 *.local
 
 # Settings can hold keys one day, so they stay out of Git.
